@@ -99,7 +99,10 @@ do
   vim.g.maplocalleader = ' '
 
   -- Set to true if you have a Nerd Font installed and selected in the terminal
+  --[[
   vim.g.have_nerd_font = false
+  ]]
+  vim.g.have_nerd_font = true
 
   -- [[ Setting options ]]
   --  See `:help vim.o`
@@ -413,6 +416,7 @@ do
       { '<leader>s', group = '[S]earch', mode = { 'n', 'v' } },
       { '<leader>t', group = '[T]oggle' },
       { '<leader>h', group = 'Git [H]unk', mode = { 'n', 'v' } }, -- Enable gitsigns recommended keymaps first
+      { '<leader>a', group = '[A]erial' },
       { 'gr', group = 'LSP Actions', mode = { 'n' } },
     },
   }
@@ -423,6 +427,7 @@ do
   -- change the command under that to load whatever the name of that colorscheme is.
   --
   -- If you want to see what colorschemes are already installed, you can use `:Telescope colorscheme`.
+  --[[
   vim.pack.add { gh 'folke/tokyonight.nvim' }
   ---@diagnostic disable-next-line: missing-fields
   require('tokyonight').setup {
@@ -430,11 +435,21 @@ do
       comments = { italic = false }, -- Disable italics in comments
     },
   }
+  ]]
+
+  vim.pack.add { gh 'catppuccin/nvim' }
+  ---@diagnostic disable-next-line: missing-fields
+  require('catppuccin').setup {
+    flavour = 'mocha',
+  }
 
   -- Load the colorscheme here.
   -- Like many other themes, this one has different styles, and you could load
   -- any other, such as 'tokyonight-storm', 'tokyonight-moon', or 'tokyonight-day'.
+  --[[
   vim.cmd.colorscheme 'tokyonight-night'
+  ]]
+  vim.cmd.colorscheme 'catppuccin-nvim'
 
   -- Highlight todo, notes, etc in comments
   vim.pack.add { gh 'folke/todo-comments.nvim' }
@@ -488,6 +503,34 @@ do
 
   -- ... and there is more!
   --  Check out: https://github.com/nvim-mini/mini.nvim
+
+  vim.pack.add {
+    {
+      src = 'https://github.com/nvim-neo-tree/neo-tree.nvim',
+      version = vim.version.range '3',
+    },
+    -- dependencies
+    'https://github.com/nvim-lua/plenary.nvim',
+    'https://github.com/MunifTanjim/nui.nvim',
+    -- optional, but recommended
+    'https://github.com/nvim-tree/nvim-web-devicons',
+  }
+
+  require('neo-tree').setup {
+    filesystem = {
+      filtered_items = {
+        visible = true,
+      },
+      follow_current_file = {
+        enabled = true,
+      },
+    },
+    buffers = {
+      follow_current_file = {
+        enabled = true,
+      },
+    },
+  }
 end
 
 -- ============================================================
@@ -734,6 +777,7 @@ do
   ---@type table<string, vim.lsp.Config>
   local servers = {
     -- clangd = {},
+    clangd = {},
     -- gopls = {},
     -- pyright = {},
     -- tsc = {},
@@ -927,7 +971,10 @@ do
     -- the rust implementation via `'prefer_rust_with_warning'`
     --
     -- See `:help blink-cmp-config-fuzzy` for more information
+    --[[
     fuzzy = { implementation = 'lua' },
+    ]]
+    fuzzy = { implementation = 'prefer_rust_with_warning' },
 
     -- Shows a signature help window while you type arguments for a function
     signature = { enabled = true },
@@ -1033,6 +1080,29 @@ do
   -- require 'custom.plugins.colorscheme'
   -- require 'custom.plugins.ui'
   -- require 'custom.plugins.git'
+end
+
+do
+  vim.pack.add { gh 'beyondmarc/hlsl.vim' }
+  vim.pack.add { gh 'tikhomirov/vim-glsl' }
+  vim.pack.add { gh 'stevearc/aerial.nvim' }
+
+  -- for outline plugin
+  require('aerial').setup {
+    dependencies = {
+      'nvim-treesitter/nvim-treesitter',
+      'nvim-tree/nvim-web-devicons',
+    },
+    -- optionally use on_attach to set keymaps when aerial has attached to a buffer
+    on_attach = function(bufnr)
+      -- Jump forwards/backwards with '{' and '}'
+      vim.keymap.set('n', '{', '<cmd>AerialPrev<CR>', { buffer = bufnr })
+      vim.keymap.set('n', '}', '<cmd>AerialNext<CR>', { buffer = bufnr })
+    end,
+  }
+  -- You probably also want to set a keymap to toggle aerial
+  vim.keymap.set('n', '<leader>at', '<cmd>AerialToggle!<CR>', { desc = '[A]erial [T]oggle' })
+  vim.keymap.set('n', '<leader>af', '<cmd>Telescope aerial<CR>', { desc = '[A]erial [F]ind' })
 end
 
 -- The line beneath this is called `modeline`. See `:help modeline`
