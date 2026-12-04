@@ -1,0 +1,40 @@
+i					Edit where cursor is
+A					Edit at the end
+u					undo
+U					undo all changes in a line
+Ctrl+r				Redo
+x					delete character
+r					replace character
+R					Replace mode
+dw					delete word
+d$					delete to the end of the line
+0 to 9				Count for motion. 2w would jump two words, d2w would delete 2 words
+
+v					Select text
+Ctrl+v				Select vertical block
+I					Insert after vertical block (all lines won't change until escape)
+y					Copy
+yy					Copy Line
+p					Paste
+
+Space+s+f			Find file
+
+Ctrl+W s			Split current window
+Ctrl+W up/down		Switch focus
+Ctrl+W q			Close current window
+g+t					Switch tab
+
+Ctrl+g				Show location
+g+f					Go to file or definition
+<number>+G			Jump to line
+/+Enter				Search Forward
+?+Enter				Search Backwards
+n					Search Next
+N					Search Prev
+:set ic				Ignore case
+:set noic			Don't ignore case
+
+%					Jump to matching brackets
+
+:s/<find>/<replace>	replace word
+:split				split current window

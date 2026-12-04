@@ -584,6 +584,12 @@ do
     --   },
     -- },
     -- pickers = {}
+    defaults = {
+      layout_strategy = 'vertical',
+      layout_config = {
+        vertical = { width = 0.5 },
+      },
+    },
     extensions = {
       ['ui-select'] = { require('telescope.themes').get_dropdown() },
     },
@@ -1082,12 +1088,12 @@ do
   -- require 'custom.plugins.git'
 end
 
-do
-  vim.pack.add { gh 'beyondmarc/hlsl.vim' }
-  vim.pack.add { gh 'tikhomirov/vim-glsl' }
-  vim.pack.add { gh 'stevearc/aerial.nvim' }
+vim.pack.add { gh 'beyondmarc/hlsl.vim' }
+vim.pack.add { gh 'tikhomirov/vim-glsl' }
+vim.pack.add { gh 'stevearc/aerial.nvim' }
 
-  -- for outline plugin
+-- Setup for Aerial code outliner plugin.
+do
   require('aerial').setup {
     dependencies = {
       'nvim-treesitter/nvim-treesitter',
@@ -1104,6 +1110,40 @@ do
   vim.keymap.set('n', '<leader>at', '<cmd>AerialToggle!<CR>', { desc = '[A]erial [T]oggle' })
   vim.keymap.set('n', '<leader>af', '<cmd>Telescope aerial<CR>', { desc = '[A]erial [F]ind' })
 end
+
+-- ============================================================
+-- Custom options.
+-- ============================================================
+vim.opt.encoding = 'utf-8'
+
+-- Tabs config.
+vim.opt.expandtab = false -- Use tabs, not spaces.
+vim.opt.tabstop = 4 -- Tab is 4 spaces wide.
+vim.opt.shiftwidth = 4 -- Indent levels are 4 spaces.
+vim.opt.softtabstop = 4 -- Number of spaces when hitting tab.
+vim.opt.cindent = true
+vim.bo.softtabstop = 4
+vim.o.softtabstop = 4
+
+-- Show spaces.
+vim.opt.listchars:append 'space:·' -- Use "·" char for spaces
+
+-- Clang and LSP setup.
+vim.lsp.config('clangd', {
+  cmd = {
+    'clangd',
+    '--clang-tidy=false',
+    '--pretty',
+    '--background-index=false',
+  },
+})
+
+vim.api.nvim_create_autocmd('LspAttach', {
+  callback = function(args)
+    local client = vim.lsp.get_client_by_id(args.data.client_id)
+    if client and client.name == 'clangd' then vim.keymap.set('n', 'gf', vim.lsp.buf.definition, { buffer = args.buf }) end
+  end,
+})
 
 -- The line beneath this is called `modeline`. See `:help modeline`
 -- vim: ts=2 sts=2 sw=2 et
