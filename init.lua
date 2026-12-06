@@ -1002,6 +1002,7 @@ do
 
   -- Ensure basic parsers are installed
   local parsers = { 'bash', 'c', 'diff', 'html', 'lua', 'luadoc', 'markdown', 'markdown_inline', 'query', 'vim', 'vimdoc' }
+  table.insert(parsers, { 'c_sharp', 'hlsl', 'rust' }) -- PZ - More parsers.
   require('nvim-treesitter').install(parsers)
 
   ---@param buf integer
@@ -1144,6 +1145,9 @@ vim.api.nvim_create_autocmd('LspAttach', {
     if client and client.name == 'clangd' then vim.keymap.set('n', 'gf', vim.lsp.buf.definition, { buffer = args.buf }) end
   end,
 })
+
+-- Handle some specific file extensions as HLSL files.
+vim.treesitter.language.register('hlsl', { 'hlsl', 'hlsli', 'usf', 'ush', 'compute' })
 
 -- The line beneath this is called `modeline`. See `:help modeline`
 -- vim: ts=2 sts=2 sw=2 et

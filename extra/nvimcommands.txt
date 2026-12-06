@@ -1,13 +1,17 @@
 i					Edit where cursor is
 A					Edit at the end
-u					undo
-U					undo all changes in a line
+u					Undo
+U					Undo all changes in a line
 Ctrl+r				Redo
-x					delete character
-r					replace character
+x					Delete character
+r					Replace character
 R					Replace mode
-dw					delete word
-d$					delete to the end of the line
+dw					Cut word
+dd					Cut line
+d$					Cut to the end of the line
+"adw				Delete word
+"add				Delete line
+"ad$				Delete to the end of the line
 0 to 9				Count for motion. 2w would jump two words, d2w would delete 2 words
 
 v					Select text
@@ -36,5 +40,5 @@ N					Search Prev
 
 %					Jump to matching brackets
 
-:s/<find>/<replace>	replace word
+:s/<find>/<replace>	Replace word
 :split				split current window
