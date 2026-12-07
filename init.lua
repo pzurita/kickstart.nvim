@@ -567,6 +567,7 @@ do
     gh 'nvim-lua/plenary.nvim',
     gh 'nvim-telescope/telescope.nvim',
     gh 'nvim-telescope/telescope-ui-select.nvim',
+    gh 'nvim-telescope/telescope-live-grep-args.nvim',
   }
   if vim.fn.executable 'make' == 1 then table.insert(telescope_plugins, gh 'nvim-telescope/telescope-fzf-native.nvim') end
 
@@ -598,6 +599,7 @@ do
   -- Enable Telescope extensions if they are installed
   pcall(require('telescope').load_extension, 'fzf')
   pcall(require('telescope').load_extension, 'ui-select')
+  pcall(require('telescope').load_extension, 'live-grep-args')
 
   -- See `:help telescope.builtin`
   local builtin = require 'telescope.builtin'
@@ -606,7 +608,7 @@ do
   vim.keymap.set('n', '<leader>sf', builtin.find_files, { desc = '[S]earch [F]iles' })
   vim.keymap.set('n', '<leader>ss', builtin.builtin, { desc = '[S]earch [S]elect Telescope' })
   vim.keymap.set({ 'n', 'v' }, '<leader>sw', builtin.grep_string, { desc = '[S]earch current [W]ord' })
-  vim.keymap.set('n', '<leader>sg', builtin.live_grep, { desc = '[S]earch by [G]rep' })
+  vim.keymap.set('n', '<leader>sg', ":lua require('telescope').extensions.live_grep_args.live_grep_args()<CR>", { desc = '[S]earch by [G]rep' })
   vim.keymap.set('n', '<leader>sd', builtin.diagnostics, { desc = '[S]earch [D]iagnostics' })
   vim.keymap.set('n', '<leader>sr', builtin.resume, { desc = '[S]earch [R]esume' })
   vim.keymap.set('n', '<leader>s.', builtin.oldfiles, { desc = '[S]earch Recent Files ("." for repeat)' })
@@ -1108,8 +1110,8 @@ do
     end,
   }
   -- You probably also want to set a keymap to toggle aerial
-  vim.keymap.set('n', '<leader>at', '<cmd>AerialToggle!<CR>', { desc = '[A]erial [T]oggle' })
-  vim.keymap.set('n', '<leader>af', '<cmd>Telescope aerial<CR>', { desc = '[A]erial [F]ind' })
+  vim.keymap.set('n', '<leader>sat', '<cmd>AerialToggle!<CR>', { desc = '[S]earch [A]erial [T]oggle' })
+  vim.keymap.set('n', '<leader>saf', '<cmd>Telescope aerial<CR>', { desc = '[S]earch [A]erial [F]ind' })
 end
 
 -- ============================================================
@@ -1147,7 +1149,7 @@ vim.api.nvim_create_autocmd('LspAttach', {
 })
 
 -- Handle some specific file extensions as HLSL files.
-vim.treesitter.language.register('hlsl', { 'hlsl', 'hlsli', 'usf', 'ush', 'compute' })
+vim.filetype.add { extension = { hlsl = 'hlsl', hlsli = 'hlsl', usf = 'hlsl', ush = 'hlsl', compute = 'hlsl' } }
 
 -- The line beneath this is called `modeline`. See `:help modeline`
 -- vim: ts=2 sts=2 sw=2 et

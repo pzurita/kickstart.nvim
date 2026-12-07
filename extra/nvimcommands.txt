@@ -1,8 +1,12 @@
-i					Edit where cursor is
-A					Edit at the end
+i					Edit before cursor
+a					Edit after cursor
+Shift+i				Edit at the start of line
+Shift+a				Edit at the end of line
+
 u					Undo
-U					Undo all changes in a line
+Shift+u				Undo all changes in a line
 Ctrl+r				Redo
+
 x					Delete character
 r					Replace character
 R					Replace mode
@@ -13,6 +17,7 @@ d$					Cut to the end of the line
 "add				Delete line
 "ad$				Delete to the end of the line
 0 to 9				Count for motion. 2w would jump two words, d2w would delete 2 words
+Shift+o				Add new line
 
 v					Select text
 Ctrl+v				Select vertical block
@@ -22,6 +27,7 @@ yy					Copy Line
 p					Paste
 
 Space+s+f			Find file
+Space+s+g			Grep files
 
 Ctrl+W s			Split current window
 Ctrl+W up/down		Switch focus
@@ -30,7 +36,11 @@ g+t					Switch tab
 
 Ctrl+g				Show location
 g+f					Go to file or definition
-<number>+G			Jump to line
+<number>+Shift+g	Jump to line
+<number>+enter		Jump down n lines
+-					Go to start of previous line
++					Go to start of next line
+
 /+Enter				Search Forward
 ?+Enter				Search Backwards
 n					Search Next
