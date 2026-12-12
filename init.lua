@@ -1151,7 +1151,19 @@ vim.api.nvim_create_autocmd('LspAttach', {
 -- Handle some specific file extensions as HLSL files.
 vim.filetype.add { extension = { hlsl = 'hlsl', hlsli = 'hlsl', pssl = 'hlsl', psslh = 'hlsl', usf = 'hlsl', ush = 'hlsl', compute = 'hlsl' } }
 
-vim.keymap.set('n', '<leader>b', '<cmd>tabnew<CR>', { desc = 'Create New Ta[b]' })
+-- Dynamic font size adjustment via neovide_scale_factor
+if vim.g.neovide then
+  vim.g.neovide_scale_factor = 1.0
+  vim.keymap.set('n', '<C-ScrollWheelUp>', function() vim.g.neovide_scale_factor = vim.g.neovide_scale_factor * 1.1 end)
+  vim.keymap.set('n', '<C-ScrollWheelDown>', function() vim.g.neovide_scale_factor = vim.g.neovide_scale_factor / 1.1 end)
+  vim.keymap.set('n', '<C-0>', function() vim.g.neovide_scale_factor = 1.0 end)
+end
+
+-- Keymaps. TODO: Figure out how to have Neovide treat the command key in OS X as the control key.
+vim.keymap.set('n', '<D-S-n>', '<cmd>tabnew<CR>', { desc = 'Create New Tab' })
+vim.keymap.set('n', '<C-S-n>', '<cmd>tabnew<CR>', { desc = 'Create New Tab' })
+vim.keymap.set('n', '<D-S-o>', '<cmd>Neotree<CR>', { desc = 'Open Neotree' })
+vim.keymap.set('n', '<C-S-o>', '<cmd>Neotree<CR>', { desc = 'Open Neotree' })
 
 -- The line beneath this is called `modeline`. See `:help modeline`
 -- vim: ts=2 sts=2 sw=2 et
