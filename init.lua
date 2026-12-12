@@ -1149,7 +1149,9 @@ vim.api.nvim_create_autocmd('LspAttach', {
 })
 
 -- Handle some specific file extensions as HLSL files.
-vim.filetype.add { extension = { hlsl = 'hlsl', hlsli = 'hlsl', usf = 'hlsl', ush = 'hlsl', compute = 'hlsl' } }
+vim.filetype.add { extension = { hlsl = 'hlsl', hlsli = 'hlsl', pssl = 'hlsl', psslh = 'hlsl', usf = 'hlsl', ush = 'hlsl', compute = 'hlsl' } }
+
+vim.keymap.set('n', '<leader>b', '<cmd>tabnew<CR>', { desc = 'Create New Ta[b]' })
 
 -- The line beneath this is called `modeline`. See `:help modeline`
 -- vim: ts=2 sts=2 sw=2 et
