@@ -1095,6 +1095,7 @@ vim.pack.add { gh 'beyondmarc/hlsl.vim' } -- HLSL syntax highlighting.
 vim.pack.add { gh 'tikhomirov/vim-glsl' } -- GLSL syntax highlighting.
 vim.pack.add { gh 'stevearc/aerial.nvim' } -- Code outliner to navigate functions.
 vim.pack.add { gh 'azabiong/vim-highlighter' } -- Highlight text such as variables.
+vim.pack.add { gh 'gelguy/wilder.nvim' } -- Better command palette.
 
 -- Setup for Aerial code outliner plugin.
 do
@@ -1113,6 +1114,36 @@ do
   -- You probably also want to set a keymap to toggle aerial
   vim.keymap.set('n', '<leader>sat', '<cmd>AerialToggle!<CR>', { desc = '[S]earch [A]erial [T]oggle' })
   vim.keymap.set('n', '<leader>saf', '<cmd>Telescope aerial<CR>', { desc = '[S]earch [A]erial [F]ind' })
+end
+
+-- Setup for Wilder command palette plugin.
+do
+  local wilder = require 'wilder'
+  wilder.setup {
+    modes = { ':', '/', '?', '!' },
+  }
+
+  wilder.set_option(
+    'renderer',
+    wilder.popupmenu_renderer(wilder.popupmenu_border_theme {
+      highlighter = wilder.basic_highlighter(),
+      border = 'rounded',
+      empty_message = wilder.popupmenu_empty_message_with_spinner(),
+      left = {
+        ' ',
+        wilder.popupmenu_devicons(),
+        wilder.popupmenu_buffer_flags {
+          flags = ' a + ',
+          icons = { ['+'] = '', a = '', h = '' },
+        },
+      },
+      right = {
+        ' ',
+        wilder.popupmenu_scrollbar(),
+      },
+      reverse = 0, -- if 1, shows the candidates from bottom to top
+    })
+  )
 end
 
 -- ============================================================
@@ -1155,7 +1186,7 @@ vim.filetype.add { extension = { hlsl = 'hlsl', hlsli = 'hlsl', pssl = 'hlsl', p
 if vim.g.neovide then
   if vim.loop.os_uname().sysname == 'Darwin' then vim.g.neovide_refresh_rate = 120 end
 
--- Dynamic font size adjustment via neovide_scale_factor
+  -- Dynamic font size adjustment via neovide_scale_factor
   vim.g.neovide_scale_factor = 1.0
   vim.keymap.set('n', '<C-ScrollWheelUp>', function() vim.g.neovide_scale_factor = vim.g.neovide_scale_factor * 1.1 end)
   vim.keymap.set('n', '<C-ScrollWheelDown>', function() vim.g.neovide_scale_factor = vim.g.neovide_scale_factor / 1.1 end)
