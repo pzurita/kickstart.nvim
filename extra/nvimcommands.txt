@@ -25,6 +25,12 @@ I					Insert after vertical block (all lines won't change until escape)
 y					Copy
 yy					Copy Line
 p					Paste
+Ctrl+r				Paste in command mode
+
+f+enter				Highlight word
+f+backspace			Erase Highlight 
+f+[					Go to previous highlighted word
+f+]					Go to next highlighted word
 
 Space+s+f			Find file
 Space+s+g			Grep files

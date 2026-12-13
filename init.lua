@@ -1091,9 +1091,10 @@ do
   -- require 'custom.plugins.git'
 end
 
-vim.pack.add { gh 'beyondmarc/hlsl.vim' }
-vim.pack.add { gh 'tikhomirov/vim-glsl' }
-vim.pack.add { gh 'stevearc/aerial.nvim' }
+vim.pack.add { gh 'beyondmarc/hlsl.vim' } -- HLSL syntax highlighting.
+vim.pack.add { gh 'tikhomirov/vim-glsl' } -- GLSL syntax highlighting.
+vim.pack.add { gh 'stevearc/aerial.nvim' } -- Code outliner to navigate functions.
+vim.pack.add { gh 'azabiong/vim-highlighter' } -- Highlight text such as variables.
 
 -- Setup for Aerial code outliner plugin.
 do
@@ -1166,6 +1167,8 @@ vim.keymap.set('n', '<D-S-n>', '<cmd>tabnew<CR>', { desc = 'Create New Tab' })
 vim.keymap.set('n', '<C-S-n>', '<cmd>tabnew<CR>', { desc = 'Create New Tab' })
 vim.keymap.set('n', '<D-S-o>', '<cmd>Neotree<CR>', { desc = 'Open Neotree' })
 vim.keymap.set('n', '<C-S-o>', '<cmd>Neotree<CR>', { desc = 'Open Neotree' })
+vim.keymap.set('n', 'f[', '<cmd>Hi<<CR>', { desc = 'Highlighter Go Prev' })
+vim.keymap.set('n', 'f]', '<cmd>Hi><CR>', { desc = 'Highlighter Go Next' })
 
 -- The line beneath this is called `modeline`. See `:help modeline`
 -- vim: ts=2 sts=2 sw=2 et
