@@ -1151,8 +1151,10 @@ vim.api.nvim_create_autocmd('LspAttach', {
 -- Handle some specific file extensions as HLSL files.
 vim.filetype.add { extension = { hlsl = 'hlsl', hlsli = 'hlsl', pssl = 'hlsl', psslh = 'hlsl', usf = 'hlsl', ush = 'hlsl', compute = 'hlsl' } }
 
--- Dynamic font size adjustment via neovide_scale_factor
 if vim.g.neovide then
+  if vim.loop.os_uname().sysname == 'Darwin' then vim.g.neovide_refresh_rate = 120 end
+
+-- Dynamic font size adjustment via neovide_scale_factor
   vim.g.neovide_scale_factor = 1.0
   vim.keymap.set('n', '<C-ScrollWheelUp>', function() vim.g.neovide_scale_factor = vim.g.neovide_scale_factor * 1.1 end)
   vim.keymap.set('n', '<C-ScrollWheelDown>', function() vim.g.neovide_scale_factor = vim.g.neovide_scale_factor / 1.1 end)
