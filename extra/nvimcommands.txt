@@ -1,60 +1,61 @@
-i					Edit before cursor
-a					Edit after cursor
-Shift+i				Edit at the start of line
-Shift+a				Edit at the end of line
+i						Edit before cursor
+a						Edit after cursor
+Shift+i					Edit at the start of line
+Shift+a					Edit at the end of line
 
-u					Undo
-Shift+u				Undo all changes in a line
-Ctrl+r				Redo
+u						Undo
+Shift+u					Undo all changes in a line
+Ctrl+r					Redo
 
-x					Delete character
-r					Replace character
-R					Replace mode
-dw					Cut word
-dd					Cut line
-d$					Cut to the end of the line
-"adw				Delete word
-"add				Delete line
-"ad$				Delete to the end of the line
-0 to 9				Count for motion. 2w would jump two words, d2w would delete 2 words
-Shift+o				Add new line
+x						Delete character
+r						Replace character
+R						Replace mode
+dw						Cut word
+dd						Cut line
+d$						Cut to the end of the line
+"adw					Delete word
+"add					Delete line
+"ad$					Delete to the end of the line
+0 to 9					Count for motion. 2w would jump two words, d2w would delete 2 words
+Shift+o					Add new line
 
-v					Select text
-Ctrl+v				Select vertical block
-I					Insert after vertical block (all lines won't change until escape)
-y					Copy
-yy					Copy Line
-p					Paste
-Ctrl+r				Paste in command mode
+g+g+V+G					Select all text
+v						Select text
+Ctrl+v					Select vertical block
+I						Insert after vertical block (all lines won't change until escape)
+y						Copy
+yy						Copy Line
+p						Paste
+Ctrl+r					Paste in command mode
 
-f+enter				Highlight word
-f+backspace			Erase Highlight 
-f+[					Go to previous highlighted word
-f+]					Go to next highlighted word
+f+enter					Highlight word
+f+backspace				Erase Highlight 
+f+[						Go to previous highlighted word
+f+]						Go to next highlighted word
 
-Space+s+f			Find file
-Space+s+g			Grep files
+Space+s+f				Find file
+Space+s+g				Grep files
 
-Ctrl+W s			Split current window
-Ctrl+W up/down		Switch focus
-Ctrl+W q			Close current window
-g+t					Switch tab
+Ctrl+W s				Split current window
+Ctrl+W up/down			Switch focus
+Ctrl+W q				Close current window
+g+t						Switch tab
 
-Ctrl+g				Show location
-g+f					Go to file or definition
-<number>+Shift+g	Jump to line
-<number>+enter		Jump down n lines
--					Go to start of previous line
-+					Go to start of next line
+Ctrl+g					Show location
+g+f						Go to file or definition
+<number>+Shift+g		Go to line
+<number>+enter			Go down n lines
+-						Go to start of previous line
++						Go to start of next line
 
-/+Enter				Search Forward
-?+Enter				Search Backwards
-n					Search Next
-N					Search Prev
-:set ic				Ignore case
-:set noic			Don't ignore case
+/+Enter					Search Forward
+?+Enter					Search Backwards
+n						Search Next
+N						Search Prev
+:set ic					Ignore case
+:set noic				Don't ignore case
 
-%					Jump to matching brackets
+%						Jump to matching brackets
 
-:s/<find>/<replace>	Replace word
-:split				split current window
+:%s/<find>/<replace>	Replace word
+:split					split current window

@@ -1193,7 +1193,13 @@ if vim.g.neovide then
   vim.keymap.set('n', '<C-0>', function() vim.g.neovide_scale_factor = 1.0 end)
 end
 
+function CopyFullPathToClipboard()
+  local filepath = vim.fn.expand '%:p' -- Extract full path.
+  vim.fn.setreg('+', filepath) -- Write to clipboard.
+end
+
 -- Keymaps. TODO: Figure out how to have Neovide treat the command key in OS X as the control key.
+vim.keymap.set('n', '<leader>pc', CopyFullPathToClipboard, { noremap = true, silent = true, desc = 'Full [P]ath [C]opy' })
 vim.keymap.set('n', '<D-S-n>', '<cmd>tabnew<CR>', { desc = 'Create New Tab' })
 vim.keymap.set('n', '<C-S-n>', '<cmd>tabnew<CR>', { desc = 'Create New Tab' })
 vim.keymap.set('n', '<D-S-o>', '<cmd>Neotree<CR>', { desc = 'Open Neotree' })
