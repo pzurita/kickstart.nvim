@@ -595,6 +595,16 @@ do
         '--vimgrep',
         '--smart-case',
       },
+      mappings = {
+        i = {
+          ['<C-CR>'] = require('telescope.actions').select_tab,
+          ['<C-t>'] = false,
+        },
+        n = {
+          ['<C-CR>'] = require('telescope.actions').select_tab,
+          ['<C-t>'] = false,
+        },
+      },
     },
     extensions = {
       ['ui-select'] = { require('telescope.themes').get_dropdown() },
