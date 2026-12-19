@@ -590,11 +590,21 @@ do
       layout_config = {
         vertical = { width = 0.5 },
       },
+      vimgrep_arguments = {
+        'tgrep',
+        '--vimgrep',
+        '--smart-case',
+      },
     },
     extensions = {
       ['ui-select'] = { require('telescope.themes').get_dropdown() },
     },
   }
+
+  if vim.fn.executable 'tgrep' == 1 then
+    vim.opt.grepprg = 'tgrep --vimgrep --smart-case'
+    vim.opt.grepformat = '%f:%l:%c:%m'
+  end
 
   -- Enable Telescope extensions if they are installed
   pcall(require('telescope').load_extension, 'fzf')
