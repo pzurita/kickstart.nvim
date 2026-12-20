@@ -675,6 +675,7 @@ do
     builtin.current_buffer_fuzzy_find(require('telescope.themes').get_dropdown {
       winblend = 10,
       previewer = false,
+      layout_config = { width = 0.5 }, -- Extend the width of the window.
     })
   end, { desc = '[/] Fuzzily search in current buffer' })
 
