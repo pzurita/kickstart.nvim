@@ -1219,6 +1219,7 @@ function CopyFullPathToClipboard()
 end
 
 -- Keymaps. TODO: Figure out how to have Neovide treat the command key in OS X as the control key.
+vim.keymap.set({ 'n', 'i', 'v', 'o', 'c', 't' }, '<kEnter>', '<CR>', { remap = true, desc = 'Handle numpad enter as regular enter' })
 vim.keymap.set('n', '<leader>pc', CopyFullPathToClipboard, { noremap = true, silent = true, desc = 'Full [P]ath [C]opy' })
 vim.keymap.set('n', '<D-S-n>', '<cmd>tabnew<CR>', { desc = 'Create New Tab' })
 vim.keymap.set('n', '<C-S-n>', '<cmd>tabnew<CR>', { desc = 'Create New Tab' })
