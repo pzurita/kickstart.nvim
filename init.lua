@@ -1060,6 +1060,8 @@ do
   -- require 'custom.plugins.colorscheme'
   -- require 'custom.plugins.ui'
   -- require 'custom.plugins.git'
+
+  require 'pzconfig' -- PZ - Load custom config.
 end
 
 -- ============================================================
