@@ -99,10 +99,7 @@ do
   vim.g.maplocalleader = ' '
 
   -- Set to true if you have a Nerd Font installed and selected in the terminal
-  --[[
   vim.g.have_nerd_font = false
-  ]]
-  vim.g.have_nerd_font = true
 
   -- [[ Setting options ]]
   --  See `:help vim.o`
@@ -416,7 +413,6 @@ do
       { '<leader>s', group = '[S]earch', mode = { 'n', 'v' } },
       { '<leader>t', group = '[T]oggle' },
       { '<leader>h', group = 'Git [H]unk', mode = { 'n', 'v' } }, -- Enable gitsigns recommended keymaps first
-      { '<leader>a', group = '[A]erial' },
       { 'gr', group = 'LSP Actions', mode = { 'n' } },
     },
   }
@@ -427,7 +423,6 @@ do
   -- change the command under that to load whatever the name of that colorscheme is.
   --
   -- If you want to see what colorschemes are already installed, you can use `:Telescope colorscheme`.
-  --[[
   vim.pack.add { gh 'folke/tokyonight.nvim' }
   ---@diagnostic disable-next-line: missing-fields
   require('tokyonight').setup {
@@ -435,21 +430,11 @@ do
       comments = { italic = false }, -- Disable italics in comments
     },
   }
-  ]]
-
-  vim.pack.add { gh 'catppuccin/nvim' }
-  ---@diagnostic disable-next-line: missing-fields
-  require('catppuccin').setup {
-    flavour = 'mocha',
-  }
 
   -- Load the colorscheme here.
   -- Like many other themes, this one has different styles, and you could load
   -- any other, such as 'tokyonight-storm', 'tokyonight-moon', or 'tokyonight-day'.
-  --[[
   vim.cmd.colorscheme 'tokyonight-night'
-  ]]
-  vim.cmd.colorscheme 'catppuccin-nvim'
 
   -- Highlight todo, notes, etc in comments
   vim.pack.add { gh 'folke/todo-comments.nvim' }
@@ -503,34 +488,6 @@ do
 
   -- ... and there is more!
   --  Check out: https://github.com/nvim-mini/mini.nvim
-
-  vim.pack.add {
-    {
-      src = 'https://github.com/nvim-neo-tree/neo-tree.nvim',
-      version = vim.version.range '3',
-    },
-    -- dependencies
-    'https://github.com/nvim-lua/plenary.nvim',
-    'https://github.com/MunifTanjim/nui.nvim',
-    -- optional, but recommended
-    'https://github.com/nvim-tree/nvim-web-devicons',
-  }
-
-  require('neo-tree').setup {
-    filesystem = {
-      filtered_items = {
-        visible = true,
-      },
-      follow_current_file = {
-        enabled = true,
-      },
-    },
-    buffers = {
-      follow_current_file = {
-        enabled = true,
-      },
-    },
-  }
 end
 
 -- ============================================================
@@ -567,7 +524,6 @@ do
     gh 'nvim-lua/plenary.nvim',
     gh 'nvim-telescope/telescope.nvim',
     gh 'nvim-telescope/telescope-ui-select.nvim',
-    gh 'nvim-telescope/telescope-live-grep-args.nvim',
   }
   if vim.fn.executable 'make' == 1 then table.insert(telescope_plugins, gh 'nvim-telescope/telescope-fzf-native.nvim') end
 
@@ -585,16 +541,24 @@ do
     --   },
     -- },
     -- pickers = {}
+    extensions = {
+      ['ui-select'] = { require('telescope.themes').get_dropdown() },
+    },
+
+    -- PZ - BEGIN - Telescope configuration.
     defaults = {
+      -- Set default layout.
       layout_strategy = 'vertical',
       layout_config = {
         vertical = { width = 0.5 },
       },
+      -- Use tgrep instead of ripgrep.
       vimgrep_arguments = {
         'tgrep',
         '--vimgrep',
         '--smart-case',
       },
+      -- Use control + enter to open the file in a new tab.
       mappings = {
         i = {
           ['<C-CR>'] = require('telescope.actions').select_tab,
@@ -606,20 +570,12 @@ do
         },
       },
     },
-    extensions = {
-      ['ui-select'] = { require('telescope.themes').get_dropdown() },
-    },
+    -- PZ - END - Telescope configuration.
   }
-
-  if vim.fn.executable 'tgrep' == 1 then
-    vim.opt.grepprg = 'tgrep --vimgrep --smart-case'
-    vim.opt.grepformat = '%f:%l:%c:%m'
-  end
 
   -- Enable Telescope extensions if they are installed
   pcall(require('telescope').load_extension, 'fzf')
   pcall(require('telescope').load_extension, 'ui-select')
-  pcall(require('telescope').load_extension, 'live-grep-args')
 
   -- See `:help telescope.builtin`
   local builtin = require 'telescope.builtin'
@@ -628,7 +584,7 @@ do
   vim.keymap.set('n', '<leader>sf', builtin.find_files, { desc = '[S]earch [F]iles' })
   vim.keymap.set('n', '<leader>ss', builtin.builtin, { desc = '[S]earch [S]elect Telescope' })
   vim.keymap.set({ 'n', 'v' }, '<leader>sw', builtin.grep_string, { desc = '[S]earch current [W]ord' })
-  vim.keymap.set('n', '<leader>sg', ":lua require('telescope').extensions.live_grep_args.live_grep_args()<CR>", { desc = '[S]earch by [G]rep' })
+  vim.keymap.set('n', '<leader>sg', builtin.live_grep, { desc = '[S]earch by [G]rep' })
   vim.keymap.set('n', '<leader>sd', builtin.diagnostics, { desc = '[S]earch [D]iagnostics' })
   vim.keymap.set('n', '<leader>sr', builtin.resume, { desc = '[S]earch [R]esume' })
   vim.keymap.set('n', '<leader>s.', builtin.oldfiles, { desc = '[S]earch Recent Files ("." for repeat)' })
@@ -675,7 +631,6 @@ do
     builtin.current_buffer_fuzzy_find(require('telescope.themes').get_dropdown {
       winblend = 10,
       previewer = false,
-      layout_config = { width = 0.5 }, -- Extend the width of the window.
     })
   end, { desc = '[/] Fuzzily search in current buffer' })
 
@@ -805,8 +760,7 @@ do
   --  See `:help lsp-config` for information about keys and how to configure
   ---@type table<string, vim.lsp.Config>
   local servers = {
-    -- clangd = {},
-    clangd = {},
+    clangd = {}, -- PZ - Enable clangd for C/C++ support.
     -- gopls = {},
     -- pyright = {},
     -- tsc = {},
@@ -1000,10 +954,7 @@ do
     -- the rust implementation via `'prefer_rust_with_warning'`
     --
     -- See `:help blink-cmp-config-fuzzy` for more information
-    --[[
-    fuzzy = { implementation = 'lua' },
-    ]]
-    fuzzy = { implementation = 'prefer_rust_with_warning' },
+    fuzzy = { implementation = 'prefer_rust_with_warning' }, -- PZ - Change fuzzy matcher.
 
     -- Shows a signature help window while you type arguments for a function
     signature = { enabled = true },
@@ -1025,7 +976,6 @@ do
 
   -- Ensure basic parsers are installed
   local parsers = { 'bash', 'c', 'diff', 'html', 'lua', 'luadoc', 'markdown', 'markdown_inline', 'query', 'vim', 'vimdoc' }
-  table.insert(parsers, { 'c_sharp', 'hlsl', 'rust' }) -- PZ - More parsers.
   require('nvim-treesitter').install(parsers)
 
   ---@param buf integer
@@ -1112,122 +1062,213 @@ do
   -- require 'custom.plugins.git'
 end
 
-vim.pack.add { gh 'beyondmarc/hlsl.vim' } -- HLSL syntax highlighting.
-vim.pack.add { gh 'tikhomirov/vim-glsl' } -- GLSL syntax highlighting.
-vim.pack.add { gh 'stevearc/aerial.nvim' } -- Code outliner to navigate functions.
-vim.pack.add { gh 'azabiong/vim-highlighter' } -- Highlight text such as variables.
-vim.pack.add { gh 'gelguy/wilder.nvim' } -- Better command palette.
-
--- Setup for Aerial code outliner plugin.
+-- ============================================================
+-- PZ - Custom setup.
+-- ============================================================
 do
-  require('aerial').setup {
-    dependencies = {
-      'nvim-treesitter/nvim-treesitter',
-      'nvim-tree/nvim-web-devicons',
-    },
-    -- optionally use on_attach to set keymaps when aerial has attached to a buffer
-    on_attach = function(bufnr)
-      -- Jump forwards/backwards with '{' and '}'
-      vim.keymap.set('n', '{', '<cmd>AerialPrev<CR>', { buffer = bufnr })
-      vim.keymap.set('n', '}', '<cmd>AerialNext<CR>', { buffer = bufnr })
-    end,
-  }
-  -- You probably also want to set a keymap to toggle aerial
-  vim.keymap.set('n', '<leader>sat', '<cmd>AerialToggle!<CR>', { desc = '[S]earch [A]erial [T]oggle' })
-  vim.keymap.set('n', '<leader>saf', '<cmd>Telescope aerial<CR>', { desc = '[S]earch [A]erial [F]ind' })
-end
+  vim.pack.add { gh 'catppuccin/nvim' } -- Catppuccin theme.
+  vim.pack.add { gh 'nvim-telescope/telescope-live-grep-args.nvim' } -- Add support for arguments to live grep.
+  vim.pack.add { gh 'beyondmarc/hlsl.vim' } -- HLSL syntax highlighting.
+  vim.pack.add { gh 'tikhomirov/vim-glsl' } -- GLSL syntax highlighting.
+  vim.pack.add { gh 'stevearc/aerial.nvim' } -- Code outliner to navigate functions.
+  vim.pack.add { gh 'azabiong/vim-highlighter' } -- Highlight text such as variables.
+  vim.pack.add { gh 'gelguy/wilder.nvim' } -- Better command palette.
+  vim.pack.add { gh 'stevearc/overseer.nvim' } -- Used to build solutions.
+  vim.pack.add { gh 'akinsho/toggleterm.nvim' } -- Used to have a better terminal usability.
 
--- Setup for Wilder command palette plugin.
-do
-  local wilder = require 'wilder'
-  wilder.setup {
-    modes = { ':', '/', '?', '!' },
-  }
+  -- Setup for Catppuccin theme.
+  do
+    require('catppuccin').setup {
+      flavour = 'mocha',
+    }
+    vim.cmd.colorscheme 'catppuccin-nvim'
+  end
 
-  wilder.set_option(
-    'renderer',
-    wilder.popupmenu_renderer(wilder.popupmenu_border_theme {
-      highlighter = wilder.basic_highlighter(),
-      border = 'rounded',
-      empty_message = wilder.popupmenu_empty_message_with_spinner(),
-      left = {
-        ' ',
-        wilder.popupmenu_devicons(),
-        wilder.popupmenu_buffer_flags {
-          flags = ' a + ',
-          icons = { ['+'] = '', a = '', h = '' },
+  -- Setup for tgrep. Part of the setup is also in Telescope's setup function.
+  do
+    if vim.fn.executable 'tgrep' == 1 then
+      vim.opt.grepprg = 'tgrep --vimgrep --smart-case'
+      vim.opt.grepformat = '%f:%l:%c:%m'
+    end
+  end
+
+  -- Setup for Telescope's live grep args.
+  do
+    pcall(require('telescope').load_extension, 'live-grep-args')
+  end
+
+  -- Setup more treesitter language parsers.
+  do
+    require('nvim-treesitter').install { 'c_sharp', 'hlsl', 'rust' }
+  end
+
+  -- Setup for Aerial code outliner plugin.
+  do
+    require('aerial').setup {
+      dependencies = {
+        'nvim-treesitter/nvim-treesitter',
+        'nvim-tree/nvim-web-devicons',
+      },
+      -- optionally use on_attach to set keymaps when aerial has attached to a buffer
+      on_attach = function(bufnr)
+        -- Jump forwards/backwards with '{' and '}'
+        vim.keymap.set('n', '{', '<cmd>AerialPrev<CR>', { buffer = bufnr })
+        vim.keymap.set('n', '}', '<cmd>AerialNext<CR>', { buffer = bufnr })
+      end,
+    }
+    -- You probably also want to set a keymap to toggle aerial
+    vim.keymap.set('n', '<leader>sat', '<cmd>AerialToggle!<CR>', { desc = '[S]earch [A]erial [T]oggle' })
+    vim.keymap.set('n', '<leader>saf', '<cmd>Telescope aerial<CR>', { desc = '[S]earch [A]erial [F]ind' })
+  end
+
+  -- Setup for Vim-Highlighter plugin.
+  do
+    vim.keymap.set('n', 'f[', '<cmd>Hi<<CR>', { desc = 'Highlighter Go Prev' })
+    vim.keymap.set('n', 'f]', '<cmd>Hi><CR>', { desc = 'Highlighter Go Next' })
+  end
+
+  -- Setup for Wilder command palette plugin.
+  do
+    local wilder = require 'wilder'
+    wilder.setup {
+      modes = { ':', '/', '?', '!' },
+    }
+
+    wilder.set_option(
+      'renderer',
+      wilder.popupmenu_renderer(wilder.popupmenu_border_theme {
+        highlighter = wilder.basic_highlighter(),
+        border = 'rounded',
+        empty_message = wilder.popupmenu_empty_message_with_spinner(),
+        left = {
+          ' ',
+          wilder.popupmenu_devicons(),
+          wilder.popupmenu_buffer_flags {
+            flags = ' a + ',
+            icons = { ['+'] = '', a = '', h = '' },
+          },
         },
-      },
-      right = {
-        ' ',
-        wilder.popupmenu_scrollbar(),
-      },
-      reverse = 0, -- if 1, shows the candidates from bottom to top
-    })
-  )
+        right = {
+          ' ',
+          wilder.popupmenu_scrollbar(),
+        },
+        reverse = 0, -- if 1, shows the candidates from bottom to top
+      })
+    )
+  end
+
+  -- Setup for Overseer task runner and job management plugin used to build solutions.
+  do
+    require('overseer').setup {}
+  end
+
+  -- Setup for ToggleTerm plugin for better terminal usability.
+  do
+    local function GetPlatformShell()
+      if vim.fn.has 'win32' == 1 then
+        return 'pwsh'
+      else
+        return vim.o.shell
+      end
+    end
+
+    require('toggleterm').setup {
+      direction = 'horizontal',
+      size = function() return math.floor(vim.o.lines * 0.25) end,
+      open_mapping = [[<C-\>]],
+      insert_mappings = true,
+      terminal_mappings = true,
+      persist_size = true,
+      persist_mode = true,
+      start_in_insert = true,
+      shell = GetPlatformShell(),
+    }
+
+    vim.keymap.set('t', '<Esc><Esc>', [[<C-\><C-n>]], { desc = 'Exit terminal mode' })
+  end
+
+  -- General Neovim setup.
+  do
+    vim.g.have_nerd_font = true
+    vim.opt.encoding = 'utf-8'
+
+    -- Tabs config.
+    vim.opt.expandtab = false -- Use tabs, not spaces.
+    vim.opt.tabstop = 4 -- Tab is 4 spaces wide.
+    vim.opt.shiftwidth = 4 -- Indent levels are 4 spaces.
+    vim.opt.softtabstop = 4 -- Number of spaces when hitting tab.
+    vim.opt.cindent = true
+    vim.bo.softtabstop = 4
+    vim.o.softtabstop = 4
+
+    -- Show spaces.
+    vim.opt.listchars:append 'space:·' -- Use "·" char for spaces
+  end
+
+  -- Clang and LSP setup.
+  vim.lsp.config('clangd', {
+    cmd = {
+      'clangd',
+      '--clang-tidy=false',
+      '--pretty',
+      '--background-index=false',
+    },
+  })
+
+  vim.api.nvim_create_autocmd('LspAttach', {
+    callback = function(args)
+      local client = vim.lsp.get_client_by_id(args.data.client_id)
+      if client and client.name == 'clangd' then vim.keymap.set('n', 'gf', vim.lsp.buf.definition, { buffer = args.buf }) end
+    end,
+  })
+
+  -- Handle some specific file extensions as HLSL files.
+  vim.filetype.add { extension = { hlsl = 'hlsl', hlsli = 'hlsl', pssl = 'hlsl', psslh = 'hlsl', usf = 'hlsl', ush = 'hlsl', compute = 'hlsl' } }
+
+  -- General Neovide setup.
+  do
+    if vim.g.neovide then
+      vim.g.neovide_scale_factor = 1.0
+      if vim.loop.os_uname().sysname == 'Darwin' then vim.g.neovide_refresh_rate = 120 end
+    end
+  end
+
+  -- Keymaps. TODO: Figure out how to have Neovide treat the command key in OS X as the control key.
+  do
+    function CopyFullPathToClipboard()
+      local filepath = vim.fn.expand '%:p' -- Extract full path.
+      vim.fn.setreg('+', filepath) -- Write to clipboard.
+    end
+
+    vim.keymap.set({ 'n', 'i', 'v', 'o', 'c', 't' }, '<kEnter>', '<CR>', { remap = true, desc = 'Handle numpad enter as regular enter' })
+    vim.keymap.set('n', '<leader>pc', CopyFullPathToClipboard, { noremap = true, silent = true, desc = 'Full [P]ath [C]opy' })
+    vim.keymap.set('n', '<D-S-n>', '<cmd>tabnew<CR>', { desc = 'Create New Tab' })
+    vim.keymap.set('n', '<C-S-n>', '<cmd>tabnew<CR>', { desc = 'Create New Tab' })
+
+    -- Telescope keymaps.
+    do
+      vim.keymap.set('n', '<leader>sg', ":lua require('telescope').extensions.live_grep_args.live_grep_args()<CR>", { desc = '[S]earch by [G]rep' })
+      vim.keymap.set('n', '<leader>/', function()
+        -- You can pass additional configuration to Telescope to change the theme, layout, etc.
+        require('telescope.builtin').current_buffer_fuzzy_find(require('telescope.themes').get_dropdown {
+          winblend = 10,
+          previewer = false,
+          layout_config = { width = 0.5 }, -- PZ - Extend the width of the window.
+        })
+      end, { desc = '[/] Fuzzily search in current buffer' })
+    end
+
+    -- Neovide keymaps.
+    do
+      if vim.g.neovide then
+        -- Dynamic font size adjustment via neovide_scale_factor
+        vim.keymap.set('n', '<C-ScrollWheelUp>', function() vim.g.neovide_scale_factor = vim.g.neovide_scale_factor * 1.1 end)
+        vim.keymap.set('n', '<C-ScrollWheelDown>', function() vim.g.neovide_scale_factor = vim.g.neovide_scale_factor / 1.1 end)
+        vim.keymap.set('n', '<C-0>', function() vim.g.neovide_scale_factor = 1.0 end)
+      end
+    end
+  end
 end
-
--- ============================================================
--- Custom options.
--- ============================================================
-vim.opt.encoding = 'utf-8'
-
--- Tabs config.
-vim.opt.expandtab = false -- Use tabs, not spaces.
-vim.opt.tabstop = 4 -- Tab is 4 spaces wide.
-vim.opt.shiftwidth = 4 -- Indent levels are 4 spaces.
-vim.opt.softtabstop = 4 -- Number of spaces when hitting tab.
-vim.opt.cindent = true
-vim.bo.softtabstop = 4
-vim.o.softtabstop = 4
-
--- Show spaces.
-vim.opt.listchars:append 'space:·' -- Use "·" char for spaces
-
--- Clang and LSP setup.
-vim.lsp.config('clangd', {
-  cmd = {
-    'clangd',
-    '--clang-tidy=false',
-    '--pretty',
-    '--background-index=false',
-  },
-})
-
-vim.api.nvim_create_autocmd('LspAttach', {
-  callback = function(args)
-    local client = vim.lsp.get_client_by_id(args.data.client_id)
-    if client and client.name == 'clangd' then vim.keymap.set('n', 'gf', vim.lsp.buf.definition, { buffer = args.buf }) end
-  end,
-})
-
--- Handle some specific file extensions as HLSL files.
-vim.filetype.add { extension = { hlsl = 'hlsl', hlsli = 'hlsl', pssl = 'hlsl', psslh = 'hlsl', usf = 'hlsl', ush = 'hlsl', compute = 'hlsl' } }
-
-if vim.g.neovide then
-  if vim.loop.os_uname().sysname == 'Darwin' then vim.g.neovide_refresh_rate = 120 end
-
-  -- Dynamic font size adjustment via neovide_scale_factor
-  vim.g.neovide_scale_factor = 1.0
-  vim.keymap.set('n', '<C-ScrollWheelUp>', function() vim.g.neovide_scale_factor = vim.g.neovide_scale_factor * 1.1 end)
-  vim.keymap.set('n', '<C-ScrollWheelDown>', function() vim.g.neovide_scale_factor = vim.g.neovide_scale_factor / 1.1 end)
-  vim.keymap.set('n', '<C-0>', function() vim.g.neovide_scale_factor = 1.0 end)
-end
-
-function CopyFullPathToClipboard()
-  local filepath = vim.fn.expand '%:p' -- Extract full path.
-  vim.fn.setreg('+', filepath) -- Write to clipboard.
-end
-
--- Keymaps. TODO: Figure out how to have Neovide treat the command key in OS X as the control key.
-vim.keymap.set({ 'n', 'i', 'v', 'o', 'c', 't' }, '<kEnter>', '<CR>', { remap = true, desc = 'Handle numpad enter as regular enter' })
-vim.keymap.set('n', '<leader>pc', CopyFullPathToClipboard, { noremap = true, silent = true, desc = 'Full [P]ath [C]opy' })
-vim.keymap.set('n', '<D-S-n>', '<cmd>tabnew<CR>', { desc = 'Create New Tab' })
-vim.keymap.set('n', '<C-S-n>', '<cmd>tabnew<CR>', { desc = 'Create New Tab' })
-vim.keymap.set('n', '<D-S-o>', '<cmd>Neotree<CR>', { desc = 'Open Neotree' })
-vim.keymap.set('n', '<C-S-o>', '<cmd>Neotree<CR>', { desc = 'Open Neotree' })
-vim.keymap.set('n', 'f[', '<cmd>Hi<<CR>', { desc = 'Highlighter Go Prev' })
-vim.keymap.set('n', 'f]', '<cmd>Hi><CR>', { desc = 'Highlighter Go Next' })
 
 -- The line beneath this is called `modeline`. See `:help modeline`
 -- vim: ts=2 sts=2 sw=2 et

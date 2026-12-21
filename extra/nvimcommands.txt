@@ -44,6 +44,7 @@ g+t						Switch tab
 Ctrl+g					Show location
 g+f						Go to file or definition
 <number>+Shift+g		Go to line
+%						Go to matching brackets
 <number>+enter			Go down n lines
 -						Go to start of previous line
 +						Go to start of next line
@@ -55,7 +56,6 @@ N						Search Prev
 :set ic					Ignore case
 :set noic				Don't ignore case
 
-%						Jump to matching brackets
-
 :%s/<find>/<replace>	Replace word
-:split					split current window
+
+Ctrl+\					Open terminal
