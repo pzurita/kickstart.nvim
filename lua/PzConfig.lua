@@ -30,14 +30,14 @@ do
   -- Setup for tgrep. Part of the setup is also in Telescope's setup function.
   do
     if vim.fn.executable 'tgrep' == 1 then
-      vim.opt.grepprg = 'tgrep --vimgrep --smart-case'
+      vim.opt.grepprg = 'tgrep search --vimgrep --smart-case'
       vim.opt.grepformat = '%f:%l:%c:%m'
     end
   end
 
   -- Setup for Telescope's live grep args.
   do
-    pcall(require('telescope').load_extension, 'live-grep-args')
+    pcall(require('telescope').load_extension, 'live_grep_args')
   end
 
   -- Setup more treesitter language parsers.
@@ -48,10 +48,6 @@ do
   -- Setup for Aerial code outliner plugin.
   do
     require('aerial').setup {
-      dependencies = {
-        'nvim-treesitter/nvim-treesitter',
-        'nvim-tree/nvim-web-devicons',
-      },
       -- optionally use on_attach to set keymaps when aerial has attached to a buffer
       on_attach = function(bufnr)
         -- Jump forwards/backwards with '{' and '}'
@@ -74,7 +70,7 @@ do
   do
     local wilder = require 'wilder'
     wilder.setup {
-      modes = { ':', '/', '?', '!' },
+      modes = { ':', '/', '?' },
     }
 
     wilder.set_option(
@@ -102,7 +98,13 @@ do
 
   -- Setup for Overseer task runner and job management plugin used to build solutions.
   do
-    require('overseer').setup {}
+    local overseer = require 'overseer'
+    overseer.setup()
+
+    -- Defines the global RegisterVisualStudioSolution function, which is called from the .nvim.lua file of each project.
+    require 'PzSolutionVS'
+
+    vim.keymap.set('n', '<leader>ot', '<cmd>OverseerToggle<CR>', { desc = 'Toggle Overseer task list' })
   end
 
   -- Setup for ToggleTerm plugin for better terminal usability.
@@ -134,6 +136,7 @@ do
   do
     vim.g.have_nerd_font = true
     vim.opt.encoding = 'utf-8'
+    vim.opt.exrc = true -- Load the .nvim.lua file from the current working directory.
 
     -- Tabs config.
     vim.opt.expandtab = false -- Use tabs, not spaces.

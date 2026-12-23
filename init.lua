@@ -99,7 +99,7 @@ do
   vim.g.maplocalleader = ' '
 
   -- Set to true if you have a Nerd Font installed and selected in the terminal
-  vim.g.have_nerd_font = false
+  vim.g.have_nerd_font = true -- PZ - Enable Nerd Font here as it is needed early.
 
   -- [[ Setting options ]]
   --  See `:help vim.o`
@@ -555,6 +555,7 @@ do
       -- Use tgrep instead of ripgrep.
       vimgrep_arguments = {
         'tgrep',
+        'search',
         '--vimgrep',
         '--smart-case',
       },
@@ -958,6 +959,8 @@ do
 
     -- Shows a signature help window while you type arguments for a function
     signature = { enabled = true },
+
+    cmdline = { enabled = false }, -- PZ - Disable as it collides with Wilder.
   }
 end
 
@@ -1061,7 +1064,7 @@ do
   -- require 'custom.plugins.ui'
   -- require 'custom.plugins.git'
 
-  require 'pzconfig' -- PZ - Load custom config.
+  require 'PzConfig' -- PZ - Load custom config.
 end
 
 -- The line beneath this is called `modeline`. See `:help modeline`
