@@ -11,4 +11,5 @@ spell/
 # merge conflicts.
 nvim-pack-lock.json
 
+.tgrep/
 .DS_Store
