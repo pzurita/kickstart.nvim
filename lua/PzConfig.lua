@@ -58,8 +58,8 @@ do
 			end,
 		})
 		-- You probably also want to set a keymap to toggle aerial
-		vim.keymap.set("n", "<leader>sat", "<cmd>AerialToggle!<CR>", { desc = "[S]earch [A]erial [T]oggle" })
-		vim.keymap.set("n", "<leader>saf", "<cmd>Telescope aerial<CR>", { desc = "[S]earch [A]erial [F]ind" })
+		vim.keymap.set("n", "<leader>pat", "<cmd>AerialToggle!<CR>", { desc = "[A]erial [T]oggle" })
+		vim.keymap.set("n", "<leader>paf", "<cmd>Telescope aerial<CR>", { desc = "[A]erial [F]ind" })
 	end
 
 	-- Setup for Vim-Highlighter plugin.
@@ -106,7 +106,7 @@ do
 		-- Defines the global RegisterVisualStudioSolution function, which is called from the .nvim.lua file of each project.
 		require("PzSolutionVS")
 
-		vim.keymap.set("n", "<leader>ot", "<cmd>OverseerToggle<CR>", { desc = "Toggle Overseer task list" })
+		vim.keymap.set("n", "<leader>po", "<cmd>OverseerToggle<CR>", { desc = "Toggle [O]verseer task list" })
 	end
 
 	-- Setup for ToggleTerm plugin for better terminal usability.

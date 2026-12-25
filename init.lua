@@ -414,6 +414,10 @@ do
       { '<leader>t', group = '[T]oggle' },
       { '<leader>h', group = 'Git [H]unk', mode = { 'n', 'v' } }, -- Enable gitsigns recommended keymaps first
       { 'gr', group = 'LSP Actions', mode = { 'n' } },
+    -- PZ - BEGIN - Document new key chains.
+      { '<leader>p', group = '[P]zConfig', mode = { 'n', 'v' } },
+      { '<leader>pa', group = '[A]erial', mode = { 'n', 'v' } },
+    -- PZ - END - Document new key chains.
     },
   }
 
