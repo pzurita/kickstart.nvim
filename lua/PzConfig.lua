@@ -42,6 +42,12 @@ do
 		pcall(require("telescope").load_extension, "live_grep_args")
 	end
 
+	-- Add functions related to the setup of the Telescope plugin.
+	do
+		require("PzTelescope").Setup()
+		RegisterSearchDirectories = require("PzTelescope").RegisterSearchDirectories
+	end
+
 	-- Setup more treesitter language parsers.
 	do
 		require("nvim-treesitter").install({ "c_sharp", "hlsl", "rust" })
@@ -104,7 +110,7 @@ do
 		overseer.setup()
 
 		-- Defines the global RegisterVisualStudioSolution function, which is called from the .nvim.lua file of each project.
-		require("PzSolutionVS")
+		RegisterVisualStudioSolution = require("PzSolutionVS").RegisterVisualStudioSolution
 
 		vim.keymap.set("n", "<leader>po", "<cmd>OverseerToggle<CR>", { desc = "Toggle [O]verseer task list" })
 	end
@@ -187,7 +193,7 @@ do
 		end
 	end
 
-	-- Keymaps. TODO: Figure out how to have Neovide treat the command key in OS X as the control key.
+	-- Keymaps.
 	do
 		function CopyFullPathToClipboard()
 			local filepath = vim.fn.expand("%:p") -- Extract full path.

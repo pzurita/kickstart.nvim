@@ -5,10 +5,12 @@
 
 local overseer = require("overseer")
 
+local M = {}
+
 -- Registers the build task and the build keymaps for a Visual Studio solution located in the current working directory.
 -- It's global so that it can be called from the .nvim.lua file of each project.
 ---@param slnConfig { solutionName: string, solutionPlatforms: string[], solutionDefaultPlatform: string, solutionConfigurations: string[], solutionDefaultConfiguration: string, solutionTargets: string[] }
-function RegisterVisualStudioSolution(slnConfig)
+function M.RegisterVisualStudioSolution(slnConfig)
 	local slnFile = vim.fn.getcwd() .. "/" .. slnConfig.solutionName .. ".sln"
 
 	---@param slnPath string Path to the .sln file.
@@ -171,3 +173,5 @@ function RegisterVisualStudioSolution(slnConfig)
 		end)
 	end, { desc = "Build Solution" })
 end
+
+return M
