@@ -9,7 +9,8 @@ local M = {}
 
 -- Registers the build task and the build keymaps for a Visual Studio solution located in the current working directory.
 -- It's global so that it can be called from the .nvim.lua file of each project.
----@param slnConfig { solutionName: string, solutionPlatforms: string[], solutionDefaultPlatform: string, solutionConfigurations: string[], solutionDefaultConfiguration: string, solutionTargets: string[] }
+---@param slnConfig { solutionName: string, solutionPlatforms: string[], solutionDefaultPlatform: string, solutionConfigurations: string[], solutionDefaultConfiguration: string,
+--- solutionTargets: string[], solutionDefaultDistributed: boolean }
 function M.RegisterVisualStudioSolution(slnConfig)
 	local slnFile = vim.fn.getcwd() .. "/" .. slnConfig.solutionName .. ".sln"
 
@@ -100,7 +101,7 @@ function M.RegisterVisualStudioSolution(slnConfig)
 			platform = { type = "enum", choices = slnConfig.solutionPlatforms, default = slnConfig.solutionDefaultPlatform },
 			configuration = { type = "enum", choices = slnConfig.solutionConfigurations, default = slnConfig.solutionDefaultConfiguration },
 			target = { type = "enum", choices = slnConfig.solutionTargets, default = "Build" },
-			distributed = { type = "boolean", desc = "Distribute compilation with SN-DBS", default = true },
+			distributed = { type = "boolean", desc = "Distribute compilation with SN-DBS", default = slnConfig.solutionDefaultDistributed },
 		},
 		builder = function(params)
 			local args = {
@@ -123,7 +124,7 @@ function M.RegisterVisualStudioSolution(slnConfig)
 			end
 
 			return {
-				name = string.format("%s %s|%s%s", params.target, params.configuration, params.platform, params.distributed and " (SN-DBS)" or ""),
+				name = string.format("%s | %s %s %s%s", slnConfig.solutionName, params.target, params.configuration, params.platform, params.distributed and " (SN-DBS)" or ""),
 				cmd = { FindMsBuild() },
 				args = args,
 				cwd = vim.fs.dirname(slnFile),
@@ -159,19 +160,21 @@ function M.RegisterVisualStudioSolution(slnConfig)
 
 	-- F7: distributed Release build right away
 	vim.keymap.set("n", "<F7>", function()
-		run_build({ configuration = slnConfig.solutionDefaultConfiguration, target = "Build", distributed = true })
-	end, { desc = "Build Solution (Release, SN-DBS)" })
+		run_build({ configuration = slnConfig.solutionDefaultConfiguration, target = "Build", distributed = slnConfig.solutionDefaultDistributed })
+	end, { desc = "Default Build" })
 
 	-- Shift+F7: choose configuration, target, and SN-DBS on/off
 	vim.keymap.set("n", "<S-F7>", function()
-		pick("Configuration", slnConfig.solutionConfigurations, function(configuration)
-			pick("Target", slnConfig.solutionTargets, function(target)
-				pick("Distribute with SN-DBS?", { "Yes", "No" }, function(dist)
-					run_build({ configuration = configuration, target = target, distributed = dist == "Yes" })
+		pick("Target", slnConfig.solutionTargets, function(target)
+			pick("Platform", slnConfig.solutionPlatforms, function(platform)
+				pick("Configuration", slnConfig.solutionConfigurations, function(configuration)
+					pick("Distribute with SN-DBS?", { "Yes", "No" }, function(dist)
+						run_build({ platform = platform, configuration = configuration, target = target, distributed = dist == "Yes" })
+					end)
 				end)
 			end)
 		end)
-	end, { desc = "Build Solution" })
+	end, { desc = "Custom Build" })
 end
 
 return M
