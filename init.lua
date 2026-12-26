@@ -563,16 +563,14 @@ do
         '--vimgrep',
         '--smart-case',
       },
-      -- Use control + enter to open the file in the current tab.
+      -- Use control + enter to open the file in a new tab.
       mappings = {
         i = {
-          ['<CR>'] = require('telescope.actions').select_tab,
-          ['<C-CR>'] = require('telescope.actions').select_default,
+          ['<C-CR>'] = require('telescope.actions').select_tab,
           ['<C-t>'] = false,
         },
         n = {
-          ['<CR>'] = require('telescope.actions').select_tab,
-          ['<C-CR>'] = require('telescope.actions').select_default,
+          ['<C-CR>'] = require('telescope.actions').select_tab,
           ['<C-t>'] = false,
         },
       },
