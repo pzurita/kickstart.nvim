@@ -109,7 +109,6 @@ do
 		local overseer = require("overseer")
 		overseer.setup()
 
-		-- Defines the global RegisterVisualStudioSolution function, which is called from the .nvim.lua file of each project.
 		RegisterVisualStudioSolution = require("PzSolutionVS").RegisterVisualStudioSolution
 
 		vim.keymap.set("n", "<leader>po", "<cmd>OverseerToggle<CR>", { desc = "Toggle [O]verseer task list" })
