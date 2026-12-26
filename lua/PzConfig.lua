@@ -199,8 +199,24 @@ do
 			vim.fn.setreg("+", filepath) -- Write to clipboard.
 		end
 
+		function UpdateTgrepIndex()
+			vim.notify("tgrep: indexing...")
+			vim.system(
+				{ "tgrep", "index", ".", "--force" },
+				{ cwd = vim.fn.getcwd(), text = true },
+				vim.schedule_wrap(function(r)
+					if r.code == 0 then
+						vim.notify("tgrep: index done")
+					else
+						vim.notify("tgrep failed: " .. (r.stderr or ""), vim.log.levels.ERROR)
+					end
+				end)
+			)
+		end
+
 		vim.keymap.set({ "n", "i", "v", "o", "c", "t" }, "<kEnter>", "<CR>", { remap = true, desc = "Handle numpad enter as regular enter" })
 		vim.keymap.set("n", "<leader>pc", CopyFullPathToClipboard, { noremap = true, silent = true, desc = "Full [P]ath [C]opy" })
+		vim.keymap.set("n", "<leader>pt", UpdateTgrepIndex, { desc = "Update [T]grep Index" })
 		vim.keymap.set("n", "<D-S-n>", "<cmd>tabnew<CR>", { desc = "Create New Tab" })
 		vim.keymap.set("n", "<C-S-n>", "<cmd>tabnew<CR>", { desc = "Create New Tab" })
 
