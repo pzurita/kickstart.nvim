@@ -414,10 +414,10 @@ do
       { '<leader>t', group = '[T]oggle' },
       { '<leader>h', group = 'Git [H]unk', mode = { 'n', 'v' } }, -- Enable gitsigns recommended keymaps first
       { 'gr', group = 'LSP Actions', mode = { 'n' } },
-    -- PZ - BEGIN - Document new key chains.
+      -- PZ - BEGIN - Document new key chains.
       { '<leader>p', group = '[P]zConfig', mode = { 'n', 'v' } },
       { '<leader>pa', group = '[A]erial', mode = { 'n', 'v' } },
-    -- PZ - END - Document new key chains.
+      -- PZ - END - Document new key chains.
     },
   }
 
@@ -690,7 +690,16 @@ do
 
   -- Useful status updates for LSP.
   vim.pack.add { gh 'j-hui/fidget.nvim' }
-  require('fidget').setup {}
+  require('fidget').setup {
+    -- PZ - BEGIN - Route vim.notify() calls to Fidget.
+    notification = {
+      override_vim_notify = true,
+    },
+    view = {
+      stack_upwards = false,
+    },
+    -- PZ - END - Route vim.notify() calls to Fidget.
+  }
 
   --  This function gets run when an LSP attaches to a particular buffer.
   --    That is to say, every time a new file is opened that is associated with
