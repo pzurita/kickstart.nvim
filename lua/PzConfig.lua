@@ -233,18 +233,27 @@ do
 		end
 
 		function UpdateTgrepIndex()
-			vim.notify("tgrep: indexing...")
+			local handle
+
 			vim.system(
 				{ "tgrep", "index", ".", "--force" },
 				{ cwd = vim.fn.getcwd(), text = true },
 				vim.schedule_wrap(function(r)
 					if r.code == 0 then
-						vim.notify("tgrep: index done")
+						handle:report({ message = "Index done" })
 					else
+						handle:report({ message = "Failed" })
 						vim.notify("tgrep failed: " .. (r.stderr or ""), vim.log.levels.ERROR)
 					end
+					handle:finish()
 				end)
 			)
+
+			handle = require("fidget.progress").handle.create({
+				title = "Indexing",
+				message = vim.fn.fnamemodify(vim.fn.getcwd(), ":t"),
+				lsp_client = { name = "tgrep" },
+			})
 		end
 
 		vim.keymap.set({ "n", "i", "v", "o", "c", "t" }, "<kEnter>", "<CR>", { remap = true, desc = "Handle numpad enter as regular enter" })
