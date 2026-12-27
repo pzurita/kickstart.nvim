@@ -25,6 +25,13 @@ do
 	do
 		require("catppuccin").setup({
 			flavour = "mocha",
+			color_overrides = {
+				mocha = {
+					base = "#191929",
+					mantle = "#141320",
+					crust = "#0d0d16",
+				},
+			},
 		})
 		vim.cmd.colorscheme("catppuccin-nvim")
 	end
