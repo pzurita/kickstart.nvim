@@ -159,6 +159,8 @@ do
 	do
 		require("ibl").setup({
 			indent = {
+				char = "│",
+				tab_char = "│",
 				highlight = {
 					"RainbowRed",
 					"RainbowYellow",
@@ -188,7 +190,7 @@ do
 		vim.o.softtabstop = 4
 
 		-- Show spaces.
-		vim.opt.listchars.space = "·" -- Use "·" char for spaces
+		vim.opt.listchars = { tab = "→ ", trail = "·", nbsp = "␣", space = "·" }
 	end
 
 	-- Clang and LSP setup.
