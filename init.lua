@@ -249,7 +249,7 @@ do
   vim.api.nvim_create_autocmd('TextYankPost', {
     desc = 'Highlight when yanking (copying) text',
     group = vim.api.nvim_create_augroup('kickstart-highlight-yank', { clear = true }),
-    callback = function() vim.hl.on_yank() end,
+    callback = function() vim.hl.hl_op() end,
   })
 end
 
@@ -554,7 +554,7 @@ do
       -- Set default layout.
       layout_strategy = 'vertical',
       layout_config = {
-        vertical = { width = 0.5 },
+        vertical = { width = 0.75 },
       },
       -- Use tgrep instead of ripgrep.
       vimgrep_arguments = {

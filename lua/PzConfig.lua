@@ -157,7 +157,7 @@ do
 		vim.o.softtabstop = 4
 
 		-- Show spaces.
-		vim.opt.listchars:append("space:·") -- Use "·" char for spaces
+		vim.opt.listchars.space = "·" -- Use "·" char for spaces
 	end
 
 	-- Clang and LSP setup.
@@ -217,8 +217,10 @@ do
 		vim.keymap.set({ "n", "i", "v", "o", "c", "t" }, "<kEnter>", "<CR>", { remap = true, desc = "Handle numpad enter as regular enter" })
 		vim.keymap.set("n", "<leader>pc", CopyFullPathToClipboard, { noremap = true, silent = true, desc = "Full [P]ath [C]opy" })
 		vim.keymap.set("n", "<leader>pt", UpdateTgrepIndex, { desc = "Update [T]grep Index" })
-		vim.keymap.set("n", "<D-S-n>", "<cmd>tabnew<CR>", { desc = "Create New Tab" })
+		vim.keymap.set("n", "<leader>pq", vim.diagnostic.setloclist, { desc = "Open diagnostic [Q]uickfix list" })
 		vim.keymap.set("n", "<C-S-n>", "<cmd>tabnew<CR>", { desc = "Create New Tab" })
+		vim.keymap.set("n", "<M-Down>", "<cmd>cnext<CR>", { desc = "Next Quickfix Item" })
+		vim.keymap.set("n", "<M-Up>", "<cmd>cprevious<CR>", { desc = "Previous Quickfix Item" })
 
 		-- Telescope keymaps.
 		do
