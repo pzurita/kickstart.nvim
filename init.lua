@@ -696,9 +696,9 @@ do
     -- PZ - BEGIN - Route vim.notify() calls to Fidget.
     notification = {
       override_vim_notify = true,
-    },
-    view = {
-      stack_upwards = false,
+      view = {
+        stack_upwards = false,
+      },
     },
     -- PZ - END - Route vim.notify() calls to Fidget.
   }
