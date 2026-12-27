@@ -1,3 +1,6 @@
 [font]
 normal = ["JetBrainsMono NFM"] # Will use the bundled Fira Code Nerd Font by default
 size = 12.0
+
+[font.features]
+"JetBrainsMono NFM" = ["-calt"]
