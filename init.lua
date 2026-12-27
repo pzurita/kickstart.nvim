@@ -941,6 +941,20 @@ do
 
       -- For more advanced Luasnip keymaps (e.g. selecting choice nodes, expansion) see:
       --    https://github.com/L3MON4D3/LuaSnip?tab=readme-ov-file#keymaps
+
+      -- PZ - BEGIN - Use tab to accept Blink's autocomplete recommendation.
+      ['<Tab>'] = {
+        function(cmp)
+          if cmp.snippet_active() then
+            return cmp.accept()
+          else
+            return cmp.select_and_accept()
+          end
+        end,
+        'snippet_forward',
+        'fallback',
+      },
+      -- PZ - END - Use tab to accept Blink's autocomplete recommendation.
     },
 
     appearance = {
