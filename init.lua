@@ -417,6 +417,7 @@ do
       -- PZ - BEGIN - Document new key chains.
       { '<leader>p', group = '[P]zConfig', mode = { 'n', 'v' } },
       { '<leader>pa', group = '[A]erial', mode = { 'n', 'v' } },
+      { '<leader>ph', group = '[H]istory', mode = { 'n', 'v' } },
       -- PZ - END - Document new key chains.
     },
   }
