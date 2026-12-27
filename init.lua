@@ -418,6 +418,7 @@ do
       { '<leader>p', group = '[P]zConfig', mode = { 'n', 'v' } },
       { '<leader>pa', group = '[A]erial', mode = { 'n', 'v' } },
       { '<leader>ph', group = '[H]istory', mode = { 'n', 'v' } },
+      { '<leader>pu', group = '[U]pdate', mode = { 'n', 'v' } },
       -- PZ - END - Document new key chains.
     },
   }
