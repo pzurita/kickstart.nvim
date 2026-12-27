@@ -20,6 +20,7 @@ do
 	vim.pack.add({ github("gelguy/wilder.nvim") }) -- Better command palette.
 	vim.pack.add({ github("stevearc/overseer.nvim") }) -- Used to build solutions.
 	vim.pack.add({ github("akinsho/toggleterm.nvim") }) -- Used to have a better terminal usability.
+	vim.pack.add({ github("lukas-reineke/indent-blankline.nvim") }) -- Used to add indentation guides.
 
 	-- Setup for Catppuccin theme.
 	do
@@ -30,6 +31,12 @@ do
 					base = "#191929",
 					mantle = "#141320",
 					crust = "#0d0d16",
+				},
+			},
+			integrations = {
+				indent_blankline = {
+					enabled = true,
+					colored_indent_levels = true,
 				},
 			},
 		})
@@ -146,6 +153,23 @@ do
 		})
 
 		vim.keymap.set("t", "<Esc><Esc>", [[<C-\><C-n>]], { desc = "Exit terminal mode" })
+	end
+
+	-- Setup for Indent Blankline
+	do
+		require("ibl").setup({
+			indent = {
+				highlight = {
+					"RainbowRed",
+					"RainbowYellow",
+					"RainbowBlue",
+					"RainbowOrange",
+					"RainbowGreen",
+					"RainbowViolet",
+					"RainbowCyan",
+				},
+			},
+		})
 	end
 
 	-- General Neovim setup.
