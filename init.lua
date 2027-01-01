@@ -776,7 +776,23 @@ do
   --  See `:help lsp-config` for information about keys and how to configure
   ---@type table<string, vim.lsp.Config>
   local servers = {
-    clangd = {}, -- PZ - Enable clangd for C/C++ support.
+    -- PZ - BEGIN - Enable custom LSPs.
+    clangd = {
+      cmd = {
+        'clangd',
+        '--clang-tidy=false',
+        '--pretty',
+        '--background-index=false',
+      },
+    },
+
+    harper_ls = {
+      setup = {},
+      cmd = { 'harper-ls', '--stdio' },
+      filetypes = { 'markdown', 'text', 'tex', 'typst' },
+    },
+    -- PZ - END - Enable custom LSPs.
+    --
     -- gopls = {},
     -- pyright = {},
     -- tsc = {},

@@ -224,16 +224,6 @@ do
 		vim.opt.listchars = { tab = "→ ", trail = "·", nbsp = "␣", space = "·" }
 	end
 
-	-- Clang and LSP setup.
-	vim.lsp.config("clangd", {
-		cmd = {
-			"clangd",
-			"--clang-tidy=false",
-			"--pretty",
-			"--background-index=false",
-		},
-	})
-
 	vim.api.nvim_create_autocmd("LspAttach", {
 		callback = function(args)
 			local client = vim.lsp.get_client_by_id(args.data.client_id)
