@@ -278,19 +278,19 @@ do
 		end
 
 		vim.keymap.set({ "n", "i", "v", "o", "c", "t" }, "<kEnter>", "<CR>", { remap = true, desc = "Handle numpad enter as regular enter" })
-		vim.keymap.set("n", "<leader>pr", "<cmd>restart<CR>", { desc = "[R]estart Neovim" })
-		vim.keymap.set("n", "<leader>pc", CopyFullPathToClipboard, { noremap = true, silent = true, desc = "Full [P]ath [C]opy" })
-		vim.keymap.set("n", "<leader>pt", UpdateTgrepIndex, { desc = "Update [T]grep Index" })
-		vim.keymap.set("n", "<leader>pq", vim.diagnostic.setloclist, { desc = "Open diagnostic [Q]uickfix list" })
-		vim.keymap.set("n", "<leader>pd", "<cmd>t.<CR>", { desc = "[D]uplicate Line" })
-		vim.keymap.set("n", "<leader>phc", "q:", { desc = "[H]istory [C]ommands" })
-		vim.keymap.set("n", "<leader>phs", "q/", { desc = "[H]istory [S]earch" })
-		vim.keymap.set("n", "<leader>pup", vim.pack.update, { desc = "[U]pdate Vim[P]ack" })
-		vim.keymap.set("n", "<leader>pum", "<cmd>MasonUpdate<CR>", { desc = "[U]pdate [M]ason" })
-		vim.keymap.set("n", "<leader>put", "<cmd>TSUpdate<CR>", { desc = "[U]pdate [T]ree-sitter" })
-		vim.keymap.set("n", "<C-S-n>", "<cmd>tabnew<CR>", { desc = "Create New Tab" })
-		vim.keymap.set("n", "<M-Down>", "<cmd>cnext<CR>", { desc = "Next Quickfix Item" })
-		vim.keymap.set("n", "<M-Up>", "<cmd>cprevious<CR>", { desc = "Previous Quickfix Item" })
+		vim.keymap.set({ "n", "v" }, "<leader>pr", "<cmd>restart<CR>", { desc = "[R]estart Neovim" })
+		vim.keymap.set({ "n", "v" }, "<leader>pc", CopyFullPathToClipboard, { noremap = true, silent = true, desc = "Full [P]ath [C]opy" })
+		vim.keymap.set({ "n", "v" }, "<leader>pt", UpdateTgrepIndex, { desc = "Update [T]grep Index" })
+		vim.keymap.set({ "n", "v" }, "<leader>pq", vim.diagnostic.setloclist, { desc = "Open diagnostic [Q]uickfix list" })
+		vim.keymap.set({ "n", "v" }, "<leader>pd", "<cmd>t.<CR>", { desc = "[D]uplicate Line" })
+		vim.keymap.set({ "n", "v" }, "<leader>phc", "q:", { desc = "[H]istory [C]ommands" })
+		vim.keymap.set({ "n", "v" }, "<leader>phs", "q/", { desc = "[H]istory [S]earch" })
+		vim.keymap.set({ "n", "v" }, "<leader>pup", vim.pack.update, { desc = "[U]pdate Vim[P]ack" })
+		vim.keymap.set({ "n", "v" }, "<leader>pum", "<cmd>MasonUpdate<CR>", { desc = "[U]pdate [M]ason" })
+		vim.keymap.set({ "n", "v" }, "<leader>put", "<cmd>TSUpdate<CR>", { desc = "[U]pdate [T]ree-sitter" })
+		vim.keymap.set({ "n", "v" }, "<C-S-n>", "<cmd>tabnew<CR>", { desc = "Create New Tab" })
+		vim.keymap.set({ "n", "v" }, "<M-Down>", "<cmd>cnext<CR>", { desc = "Next Quickfix Item" })
+		vim.keymap.set({ "n", "v" }, "<M-Up>", "<cmd>cprevious<CR>", { desc = "Previous Quickfix Item" })
 
 		-- Telescope keymaps.
 		do
@@ -309,13 +309,13 @@ do
 		do
 			if vim.g.neovide then
 				-- Dynamic font size adjustment via neovide_scale_factor
-				vim.keymap.set("n", "<C-ScrollWheelUp>", function()
+				vim.keymap.set({ "n", "v" }, "<C-ScrollWheelUp>", function()
 					vim.g.neovide_scale_factor = vim.g.neovide_scale_factor * 1.1
 				end)
-				vim.keymap.set("n", "<C-ScrollWheelDown>", function()
+				vim.keymap.set({ "n", "v" }, "<C-ScrollWheelDown>", function()
 					vim.g.neovide_scale_factor = vim.g.neovide_scale_factor / 1.1
 				end)
-				vim.keymap.set("n", "<C-0>", function()
+				vim.keymap.set({ "n", "v" }, "<C-0>", function()
 					vim.g.neovide_scale_factor = 1.0
 				end)
 			end
