@@ -47,18 +47,20 @@ end
 --- Hooks up the pickers that can't be handled through Telescope's config alone.
 --- Call once, after loading the live_grep_args extension.
 function M.Setup()
-	-- Extensions don't use the pickers config, so pass the directories to live_grep_args directly.
-	local hasExtension, extension = pcall(function()
-		return require("telescope").extensions.live_grep_args
-	end)
-	if hasExtension then
-		local live_grep_args = extension.live_grep_args
-		extension.live_grep_args = function(opts)
-			opts = vim.tbl_extend("force", {}, opts or {})
-			if not opts.search_dirs and not opts.cwd and #searchDirs > 0 then
-				opts.search_dirs = vim.deepcopy(searchDirs)
+	if gUsePluginLiveGrepArgs then
+		-- Extensions don't use the pickers config, so pass the directories to live_grep_args directly.
+		local hasExtension, extension = pcall(function()
+			return require("telescope").extensions.live_grep_args
+		end)
+		if hasExtension then
+			local live_grep_args = extension.live_grep_args
+			extension.live_grep_args = function(opts)
+				opts = vim.tbl_extend("force", {}, opts or {})
+				if not opts.search_dirs and not opts.cwd and #searchDirs > 0 then
+					opts.search_dirs = vim.deepcopy(searchDirs)
+				end
+				return live_grep_args(opts)
 			end
-			return live_grep_args(opts)
 		end
 	end
 

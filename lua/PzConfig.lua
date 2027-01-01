@@ -10,20 +10,44 @@ local function github(repo)
 	return "https://github.com/" .. repo
 end
 
-do
-	vim.pack.add({ github("catppuccin/nvim") }) -- Catppuccin theme.
-	vim.pack.add({ github("nvim-telescope/telescope-live-grep-args.nvim") }) -- Add support for arguments to live grep.
-	vim.pack.add({ github("beyondmarc/hlsl.vim") }) -- HLSL syntax highlighting.
-	vim.pack.add({ github("tikhomirov/vim-glsl") }) -- GLSL syntax highlighting.
-	vim.pack.add({ github("stevearc/aerial.nvim") }) -- Code outliner to navigate functions.
-	vim.pack.add({ github("azabiong/vim-highlighter") }) -- Highlight text such as variables.
-	vim.pack.add({ github("gelguy/wilder.nvim") }) -- Better command palette.
-	vim.pack.add({ github("stevearc/overseer.nvim") }) -- Used to build solutions.
-	vim.pack.add({ github("akinsho/toggleterm.nvim") }) -- Used to have a better terminal usability.
-	vim.pack.add({ github("lukas-reineke/indent-blankline.nvim") }) -- Used to add indentation guides.
+local function AddPlugin(plugin, isEnabled)
+	if isEnabled then
+		vim.pack.add({ github(plugin) })
+	end
+end
+
+--- Plugin toggles.
+local disableAllPlugins = false -- Disable loading of all plugins.
+local function EnablePlugin(shouldBeEnabled)
+	return shouldBeEnabled and not disableAllPlugins
+end
+
+gUsePluginCatppuccin = EnablePlugin(true) -- Catppuccin theme.
+gUsePluginLiveGrepArgs = EnablePlugin(true) -- Add support for arguments to live grep.
+gUsePluginHLSL = EnablePlugin(true) -- HLSL syntax highlighting.
+gUsePluginGLSL = EnablePlugin(true) -- GLSL syntax highlighting.
+gUsePluginAerial = EnablePlugin(true) -- Code outliner to navigate functions.
+gUsePluginVimHighlighter = EnablePlugin(true) -- Highlight text such as variables.
+gUsePluginWilder = EnablePlugin(false) -- Better command palette. Disable as it is colliding with some native features.
+gUsePluginOverseer = EnablePlugin(true) -- Used to build solutions.
+gUsePluginToggleTerm = EnablePlugin(true) -- Used to have a better terminal usability.
+gUsePluginIndentBlankline = EnablePlugin(true) -- Used to add indentation guides.
+
+if not disableAllPlugins then
+	AddPlugin("catppuccin/nvim", gUsePluginCatppuccin)
+
+	AddPlugin("nvim-telescope/telescope-live-grep-args.nvim", gUsePluginLiveGrepArgs)
+	AddPlugin("beyondmarc/hlsl.vim", gUsePluginHLSL)
+	AddPlugin("tikhomirov/vim-glsl", gUsePluginGLSL)
+	AddPlugin("stevearc/aerial.nvim", gUsePluginAerial)
+	AddPlugin("azabiong/vim-highlighter", gUsePluginVimHighlighter)
+	AddPlugin("gelguy/wilder.nvim", gUsePluginWilder)
+	AddPlugin("stevearc/overseer.nvim", gUsePluginOverseer)
+	AddPlugin("akinsho/toggleterm.nvim", gUsePluginToggleTerm)
+	AddPlugin("lukas-reineke/indent-blankline.nvim", gUsePluginIndentBlankline)
 
 	-- Setup for Catppuccin theme.
-	do
+	if gUsePluginCatppuccin then
 		require("catppuccin").setup({
 			flavour = "mocha",
 			color_overrides = {
@@ -35,7 +59,7 @@ do
 			},
 			integrations = {
 				indent_blankline = {
-					enabled = true,
+					enabled = gUsePluginIndentBlankline,
 					colored_indent_levels = true,
 				},
 			},
@@ -52,7 +76,7 @@ do
 	end
 
 	-- Setup for Telescope's live grep args.
-	do
+	if gUsePluginLiveGrepArgs then
 		pcall(require("telescope").load_extension, "live_grep_args")
 	end
 
@@ -68,7 +92,7 @@ do
 	end
 
 	-- Setup for Aerial code outliner plugin.
-	do
+	if gUsePluginAerial then
 		require("aerial").setup({
 			-- optionally use on_attach to set keymaps when aerial has attached to a buffer
 			on_attach = function(bufnr)
@@ -83,13 +107,13 @@ do
 	end
 
 	-- Setup for Vim-Highlighter plugin.
-	do
+	if gUsePluginVimHighlighter then
 		vim.keymap.set("n", "f[", "<cmd>Hi<<CR>", { desc = "Highlighter Go Prev" })
 		vim.keymap.set("n", "f]", "<cmd>Hi><CR>", { desc = "Highlighter Go Next" })
 	end
 
 	-- Setup for Wilder command palette plugin.
-	do
+	if gUsePluginWilder then
 		local wilder = require("wilder")
 		wilder.setup({
 			modes = { ":", "/", "?" },
@@ -119,7 +143,7 @@ do
 	end
 
 	-- Setup for Overseer task runner and job management plugin used to build solutions.
-	do
+	if gUsePluginOverseer then
 		local overseer = require("overseer")
 		overseer.setup()
 
@@ -129,7 +153,7 @@ do
 	end
 
 	-- Setup for ToggleTerm plugin for better terminal usability.
-	do
+	if gUsePluginToggleTerm then
 		local function GetPlatformShell()
 			if vim.fn.has("win32") == 1 then
 				return "pwsh"
@@ -156,24 +180,31 @@ do
 	end
 
 	-- Setup for Indent Blankline
-	do
+	if gUsePluginIndentBlankline then
+		local indentConfig = {
+			char = "│",
+			tab_char = "│",
+		}
+
+		if gUsePluginCatppuccin then
+			indentConfig["highlight"] = {
+				"RainbowRed",
+				"RainbowYellow",
+				"RainbowBlue",
+				"RainbowOrange",
+				"RainbowGreen",
+				"RainbowViolet",
+				"RainbowCyan",
+			}
+		end
+
 		require("ibl").setup({
-			indent = {
-				char = "│",
-				tab_char = "│",
-				highlight = {
-					"RainbowRed",
-					"RainbowYellow",
-					"RainbowBlue",
-					"RainbowOrange",
-					"RainbowGreen",
-					"RainbowViolet",
-					"RainbowCyan",
-				},
-			},
+			indent = indentConfig,
 		})
 	end
+end -- if not disableAllPlugins
 
+do
 	-- General Neovim setup.
 	do
 		vim.g.have_nerd_font = true
