@@ -288,6 +288,7 @@ do
 		end
 
 		vim.keymap.set({ "n", "i", "v", "o", "c", "t" }, "<kEnter>", "<CR>", { remap = true, desc = "Handle numpad enter as regular enter" })
+		vim.keymap.set("n", "<leader>pr", "<cmd>restart<CR>", { desc = "[R]estart Neovim" })
 		vim.keymap.set("n", "<leader>pc", CopyFullPathToClipboard, { noremap = true, silent = true, desc = "Full [P]ath [C]opy" })
 		vim.keymap.set("n", "<leader>pt", UpdateTgrepIndex, { desc = "Update [T]grep Index" })
 		vim.keymap.set("n", "<leader>pq", vim.diagnostic.setloclist, { desc = "Open diagnostic [Q]uickfix list" })
