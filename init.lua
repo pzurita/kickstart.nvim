@@ -784,6 +784,7 @@ do
         '--pretty',
         '--background-index=false',
       },
+      filetypes = { 'c', 'cpp', 'objc', 'objcpp', 'cuda' },
     },
 
     harper_ls = {
